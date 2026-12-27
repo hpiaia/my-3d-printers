@@ -15,7 +15,7 @@ Klipper configuration, calibration log and setup scripts for two 3D printers, an
 - [`configs/`](configs): copy of the live `printer.cfg` and `moonraker.conf` of each printer
 - [`docs/calibration.md`](docs/calibration.md): calibration checklist, results and next steps
 - [`docs/history.md`](docs/history.md): what happened and why
-- [`scripts/`](scripts): `status.sh` shows both printers, `pull-configs.sh` refreshes `configs/`
+- [`scripts/`](scripts): `status.sh` shows both printers, `pull-configs.sh` refreshes `configs/`, `screws-tilt.sh` heats the bed and measures the bed screws, `bed-mesh.sh` probes the bed mesh, `first-layer-test.py` generates the Z offset test print
 - [`setup/`](setup): scripts used to install the host
 
 ## Slicer (OrcaSlicer)
