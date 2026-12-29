@@ -1,3 +1,22 @@
+# Private notes and per-machine settings
 CLAUDE.local.md
+.claude/settings.local.json
+.claude/worktrees/
+
+# Models stay on this machine; only the guide is versioned
+/models/*
+!/models/README.md
+
+# Generated files, wherever a tool drops them
+*.gcode
+*.stl
+*.step
+*.stp
+*.ofb
+*.3mf
+/result.json
+__pycache__/
+
+# Klipper backups
 *.bkp
 printer-*.cfg

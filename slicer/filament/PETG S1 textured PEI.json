@@ -1,0 +1,42 @@
+{
+	"filament_cost": [
+		"100"
+	],
+	"filament_extruder_variant": [
+		"Direct Drive Standard",
+		"Direct Drive High Flow",
+		"Direct Drive Extra High Flow",
+		"Bowden Standard",
+		"Bowden High Flow",
+		"Bowden Extra High Flow"
+	],
+	"filament_settings_id": [
+		"PETG S1 textured PEI"
+	],
+	"from": "User",
+	"hot_plate_temp": [
+		"80"
+	],
+	"hot_plate_temp_initial_layer": [
+		"80"
+	],
+	"inherits": "Generic PETG @System",
+	"name": "PETG S1 textured PEI",
+	"nozzle_temperature": [
+		"230",
+		"230",
+		"230",
+		"230",
+		"230",
+		"230"
+	],
+	"nozzle_temperature_initial_layer": [
+		"240",
+		"240",
+		"240",
+		"240",
+		"240",
+		"240"
+	],
+	"version": "2.4.0.3"
+}

@@ -1,0 +1,11 @@
+{
+	"type": "process",
+	"from": "User",
+	"name": "0.20mm S1",
+	"print_settings_id": "0.20mm S1",
+	"inherits": "0.20mm Standard @Creality Ender3S1",
+	"version": "2.3.2.75",
+	"wall_loops": "3",
+	"brim_type": "no_brim",
+	"enable_support": "0"
+}

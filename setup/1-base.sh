@@ -13,7 +13,7 @@ usermod -aG sudo,dialout,tty,video,plugdev,netdev,moonraker-admin ender
 rm -f /root/.not_logged_in_yet
 step apt
 apt-get update -q
-apt-get install -y -q --no-install-recommends git curl unzip nginx-light avahi-daemon libnss-mdns python3-venv python3-virtualenv virtualenv python3-dev libffi-dev build-essential pkg-config zlib1g-dev libjpeg-dev libopenjp2-7 libsodium-dev iproute2 polkitd rsync vim-tiny ca-certificates
+apt-get install -y -q --no-install-recommends git curl unzip nginx-light avahi-daemon libnss-mdns python3-venv python3-virtualenv virtualenv python3-dev libffi-dev build-essential pkg-config zlib1g-dev libjpeg-dev libopenjp2-7 libtiff6 libxcb1 libsodium-dev iproute2 polkitd rsync vim-tiny ca-certificates
 systemctl enable --now avahi-daemon
 step clone
 cd /home/ender

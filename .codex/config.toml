@@ -1,0 +1,5 @@
+# ClassCAD MCP for Codex. Claude Code gets it from the plugin in .claude/settings.json.
+[mcp_servers.classcad]
+command = "npx"
+args = ["-y", "@classcad/mcp@latest"]
+startup_timeout_sec = 60

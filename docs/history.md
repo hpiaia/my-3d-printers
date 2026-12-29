@@ -13,3 +13,9 @@ After an `apt upgrade` and a reboot, the host disappeared from the network. The 
 - Tailscale was on the old install and was **not** reinstalled.
 - Verified: full reboot, both printers connected, homing and BLTouch on both.
 - Started calibrating, S1 first.
+
+## 2026-12-29: one place for everything
+- First parts modelled with the ClassCAD MCP, sliced from the command line and printed on the S1 in PETG.
+- The S1 got a textured PEI sheet and the V2 a new bed. See [calibration.md](calibration.md).
+- Moonraker read no metadata or thumbnails from G-code because `libtiff6` and `libxcb1` were missing on the host. Installed, and added to `setup/1-base.sh`.
+- Slicer profiles, `slice.py`, `send-to-printer.py` and the modelling and printing guides were added here. With the same part, `slice.py` gives the same moves as the G-code of the first good print on the PEI sheet.
