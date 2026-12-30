@@ -22,7 +22,8 @@ Steps 2 and 3 are explained in [docs/printing.md](docs/printing.md).
 - [`CLAUDE.md`](CLAUDE.md) (also `AGENTS.md`): rules for AI agents working here
 - [`configs/`](configs): copy of the live `printer.cfg` and `moonraker.conf` of each printer
 - [`docs/printing.md`](docs/printing.md): slicing, uploading, printing and first layer
-- [`docs/calibration.md`](docs/calibration.md): calibration checklist, results and next steps
+- [`docs/profiles.md`](docs/profiles.md): **current values by printer and filament**, what is confirmed and what is missing
+- [`docs/calibration.md`](docs/calibration.md): calibration log, with every test and result
 - [`docs/history.md`](docs/history.md): what happened and why
 - [`models/`](models): how to model parts. The models themselves are not versioned.
 - [`slicer/`](slicer): OrcaSlicer machine, filament and process profiles
@@ -34,6 +35,7 @@ Steps 2 and 3 are explained in [docs/printing.md](docs/printing.md).
 |---|---|
 | `status.sh` | Shows the state of both printers (read-only) |
 | `slice.py` | Slices an STL and checks the G-code |
+| `orca-profiles.py` | Compares `slicer/` with the OrcaSlicer window and, with `--install`, updates it |
 | `add-thumbnail.py` | Puts an image in a G-code file; `slice.py` already does it |
 | `send-to-printer.py` | Uploads a G-code file and, with `--start`, prints it |
 | `pull-configs.sh` | Refreshes `configs/` from the host |
@@ -44,7 +46,7 @@ Steps 2 and 3 are explained in [docs/printing.md](docs/printing.md).
 | `ringing-tower.py` | Generates the input shaper test tower |
 
 ## Slicer (OrcaSlicer)
-These are the settings for the OrcaSlicer window. Use one printer profile per printer. Host type `Octo/Klipper`, host `ender.local:8001` (S1) or `ender.local:8002` (V2), no API key.
+Which profiles to choose in the OrcaSlicer window is in [docs/profiles.md](docs/profiles.md#in-the-orcaslicer-window). Host type `Octo/Klipper`, host `ender.local:8001` (S1) or `ender.local:8002` (V2), no API key.
 
 With host type `Moonraker`, the upload window asks for a storage. Choose `gcodes`: with `config` the file goes to the settings folder and printing fails with `Unable to open file`.
 

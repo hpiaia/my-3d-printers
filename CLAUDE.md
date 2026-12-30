@@ -1,6 +1,6 @@
 # Working on these printers
 
-This repository is the single source of truth for the printers: configuration, calibration, modelling, slicing and printing. Read [README.md](README.md) for the overview and [docs/calibration.md](docs/calibration.md) for the current state. Before modelling a part, read [models/README.md](models/README.md); before slicing or printing, read [docs/printing.md](docs/printing.md). **Update the calibration doc after every step.** When the owner asks to remember something, write it in this repository, not in the assistant's private memory. Everything in this repository is written in English. The repository is public: keep IP addresses, local paths and personal data in `CLAUDE.local.md`, which is not committed.
+This repository is the single source of truth for the printers: configuration, calibration, modelling, slicing and printing. Read [README.md](README.md) for the overview, [docs/profiles.md](docs/profiles.md) for the current values of each printer and filament, and [docs/calibration.md](docs/calibration.md) for the test log. Before modelling a part, read [models/README.md](models/README.md); before slicing or printing, read [docs/printing.md](docs/printing.md). **Update the calibration doc after every step, and profiles.md when a value or its status changes.** When the owner asks to remember something, write it in this repository, not in the assistant's private memory. Everything in this repository is written in English. The repository is public: keep IP addresses, local paths and personal data in `CLAUDE.local.md`, which is not committed.
 
 ## Host
 - RK322x TV box (`rk322x-box`, 32-bit ARM, 1 GB RAM), Armbian Debian 13 minimal on SD card, wired network. The internal eMMC returns read errors and is not used.
@@ -23,14 +23,15 @@ This repository is the single source of truth for the printers: configuration, c
 - Never restart Klipper or the host during a print.
 
 ## Models, slicing and printing
-- Model with the ClassCAD MCP, slice with `scripts/slice.py`, send with `scripts/send-to-printer.py`. Do not build slicer profiles by hand: fix the ones in `slicer/`.
+- Model with the ClassCAD MCP, slice with `scripts/slice.py`, send with `scripts/send-to-printer.py`. Do not build slicer profiles by hand: fix the ones in `slicer/`, then run `scripts/orca-profiles.py --install` with OrcaSlicer closed.
 - "Slice and send" means upload only. Use `--start` only after the owner says yes to that print.
 - Everything in `models/` except its README is ignored by Git. Never force-add models or G-code. New knowledge goes in the docs, not in `models/<part>/`.
 - When a print teaches something (a fit, a temperature, a speed), update the profile or the guide, not only the calibration log.
 
 ## Printing on the S1
-- It has a textured PEI sheet since 2026-12-29, which needs the nozzle **lower** than the previous sheet: `z_offset` 1.474, was 1.394. A larger `z_offset` lowers the nozzle. If the sheet is swapped, redo the mesh and the Z offset.
-- PETG first layer that works on it, already in the `s1 petg` profiles: nozzle 240 °C (230 °C after), bed 80 °C, skirt and walls 15 mm/s, infill 20 mm/s. The stock skirt runs at 50 mm/s.
+- It has a textured PEI sheet since 2026-12-29, which needs the nozzle **lower** than the previous sheet. A larger `z_offset` lowers the nozzle. If the sheet is swapped, redo the mesh and the Z offset.
+- PETG needs a slow, hot first layer on it, skirt included. The `s1 petg` profiles already do this; the stock skirt is too fast.
+- PLA prints lower than PETG on it, so it has its own machine preset, `Ender-3 S1 PLA`. Do not set a Klipper offset for it.
 - If PETG comes loose and balls up on the nozzle, suspect a nozzle that is too high before one that is too low.
 - Always embed a thumbnail in generated G-code before uploading it. `scripts/slice.py` does it; for other files use `scripts/add-thumbnail.py part.gcode image.png`. The OrcaSlicer command line does not write them.
 

@@ -20,22 +20,19 @@ scripts/send-to-printer.py s1 models/knob/knob-s1-petg.gcode --start   # upload 
 ## 1. Slice
 `scripts/slice.py` runs the OrcaSlicer command line with the profiles in [`slicer/`](../slicer). It needs OrcaSlicer (tested with 2.5.5), opened at least once, and ImageMagick.
 
-| Command | Machine | Filament | Process | State |
-|---|---|---|---|---|
-| `s1 petg` | Ender-3 S1 | PETG S1 textured PEI | 0.20mm S1 PETG textured PEI | First layer confirmed on a narrow part |
-| `s1 pla` | Ender-3 S1 | PLA | 0.20mm S1 | Not printed on the textured PEI sheet |
-| `v2 petg` | Ender-3 V2 | PETG | 0.20mm V2 | V2 calibration not finished |
-| `v2 pla` | Ender-3 V2 | PLA | 0.20mm V2 | V2 calibration not finished |
+The presets and values of each combination, and how far each one can be trusted, are in [profiles.md](profiles.md). `v2 petg` is not calibrated.
 
-All use 0.2 mm layers, 3 walls, 15% infill, no brim and no support. Change a process setting for one part with `--set`, for example `--set wall_loops=5` for a part under load or `--set brim_type=outer_only`.
+Change a process setting for one part with `--set`, for example `--set wall_loops=5` for a part under load or `--set brim_type=outer_only`.
 
-The script stops if OrcaSlicer fails or a preset or `--set` value did not reach the G-code. It prints the temperatures and warns if the start G-code does not load the bed mesh. **The V2 profile does not load it yet**: finish the V2 mesh first (see [calibration.md](calibration.md)).
+The script stops if OrcaSlicer fails or a preset or `--set` value did not reach the G-code. It prints the temperatures and warns if the start G-code does not load the bed mesh.
 
 It centres the part on the bed and does not rotate it. The bed type is always `High Temp Plate`, because the bed temperatures are set there, also for the PEI sheet.
 
 ### Profiles
-- `machine/*.json`, `filament/PETG.json` and `filament/PLA.json` are copies of the owner's OrcaSlicer profiles (2026-12-29). `PETG S1 textured PEI` and the process profiles exist only here, not in the OrcaSlicer window.
-- When a profile changes in the OrcaSlicer window, copy it from `~/.config/OrcaSlicer/user/<id>/` to `slicer/`. When a setting is proven by a print, change it here and note it in the calibration doc.
+- [profiles.md](profiles.md) says which profiles to use, also in the OrcaSlicer window, and how to keep both in step.
+- `s1 pla` uses its own machine preset, `Ender-3 S1 PLA`, because PLA prints lower than PETG on the S1.
+- The filament profile sets pressure advance and overrides the value in `printer.cfg`.
+- When a setting is proven by a print, change it in `slicer/`, update profiles.md and note it in the calibration doc.
 - The start G-code heats straight to the final temperature, by the owner's choice, with no 150 °C step.
 
 ## 2. Upload

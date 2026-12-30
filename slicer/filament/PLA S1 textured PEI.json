@@ -27,7 +27,7 @@
 		"0"
 	],
 	"filament_settings_id": [
-		"PLA"
+		"PLA S1 textured PEI"
 	],
 	"filament_wipe": [
 		"0",
@@ -45,7 +45,7 @@
 		"60"
 	],
 	"inherits": "Generic PLA @System",
-	"name": "PLA",
+	"name": "PLA S1 textured PEI",
 	"nozzle_temperature": [
 		"210",
 		"220",
@@ -62,5 +62,16 @@
 		"220",
 		"220"
 	],
-	"version": "2.4.0.3"
+	"pressure_advance": [
+		"0.045",
+		"0.045",
+		"0.045",
+		"0.045",
+		"0.045",
+		"0.045"
+	],
+	"version": "2.4.0.3",
+	"compatible_printers": [
+		"Ender-3 S1 PLA"
+	]
 }

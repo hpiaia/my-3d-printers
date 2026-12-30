@@ -23,9 +23,9 @@ SYSTEM = Path.home() / ".config/OrcaSlicer/system"
 # (printer, material): (machine, filament, process) preset names
 PRESETS = {
     ("s1", "petg"): ("Ender-3 S1", "PETG S1 textured PEI", "0.20mm S1 PETG textured PEI"),
-    ("s1", "pla"): ("Ender-3 S1", "PLA", "0.20mm S1"),
+    ("s1", "pla"): ("Ender-3 S1 PLA", "PLA S1 textured PEI", "0.20mm S1"),
     ("v2", "petg"): ("Ender-3 V2", "PETG", "0.20mm V2"),
-    ("v2", "pla"): ("Ender-3 V2", "PLA", "0.20mm V2"),
+    ("v2", "pla"): ("Ender-3 V2", "PLA V2", "0.20mm V2"),
 }
 
 
@@ -39,6 +39,8 @@ def run_orca(tmp, names, stl, overrides):
         preset = json.loads((REPO / "slicer" / kind / f"{name}.json").read_text())
         if kind == "process":
             preset.update(overrides)
+            # Only for the OrcaSlicer window: the command line rejects a process tied to a user printer.
+            preset.pop("compatible_printers", None)
         path = tmp / "data/user/default" / kind / f"{name}.json"
         path.parent.mkdir(parents=True)
         path.write_text(json.dumps(preset))

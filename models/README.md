@@ -39,6 +39,9 @@ Save the OFB after every change. The ClassCAD session can restart and close all 
 ## Fits
 - **Test the fit first.** Before a long print, make a small piece with only the part that has to fit. For a hole, put several clearances in one piece and mark them with dots. Print only the area in question.
 - Starting point for a shaft in a hole: 0.1, 0.2 and 0.3 mm on the diameter. No result has been recorded yet; write it here when there is one.
+- A curved wall relief taken from photos needs a printed gauge, and probably a second one. The first switch cover gauge (2026-12-29) looked good at a glance, but zooming in showed gaps of up to about 1.5 mm in the valleys and one ripple missing. Do not add clearance to a relief that is meant to touch: the 0.5 mm added there only opened gaps.
+- To correct such a gauge, photograph it held against the wall from both sides, close up. Its known outline gives the scale: straighten the photo with it and measure from its edge to the contact shadow. Zoom in before saying that something fits.
+- Make a relief gauge a full side view of the final part: same length, same front height. The second switch cover gauge fitted better, but it was shorter and deeper than the cover, so it could not show whether the cover hides the hole or how far it stands out. Check small ripples with the owner: one that was read from the photos (0.65 mm) did not exist.
 - If the owner gives an exact size "without clearance", use that size and say what it may cause.
 - Prefer shapes that need no support, and put the visible face on the bed when it is flat.
 - Put walls around a loaded hole: the knob uses 5.

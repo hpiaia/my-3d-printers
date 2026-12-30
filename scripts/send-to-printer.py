@@ -19,7 +19,8 @@ import uuid
 from pathlib import Path
 
 HOST = os.environ.get("PRINTER_HOST", "ender.local")
-PRINTERS = {"s1": (7125, "Ender-3 S1"), "v2": (7126, "Ender-3 V2")}
+# Port and the OrcaSlicer machine presets of each printer; the first is its name in the messages.
+PRINTERS = {"s1": (7125, ("Ender-3 S1", "Ender-3 S1 PLA")), "v2": (7126, ("Ender-3 V2",))}
 
 
 def call(url, data=None, headers={}, timeout=90):
@@ -43,13 +44,14 @@ def main():
     p.add_argument("gcode", type=Path)
     p.add_argument("--start", action="store_true")
     a = p.parse_args()
-    port, model = PRINTERS[a.printer]
+    port, machines = PRINTERS[a.printer]
+    model = machines[0]
     base, name = f"http://{HOST}:{port}", a.gcode.name
     content = a.gcode.read_bytes()
 
     sliced_for = re.search(rb"^; printer_settings_id = (.*)$", content, re.M)
     sliced_for = sliced_for[1].decode().strip('" \r') if sliced_for else None
-    if sliced_for != model:
+    if sliced_for not in machines:
         sys.exit(f"Sliced for {sliced_for}, not for {model}. Nothing sent.")
     if b"; thumbnail begin" not in content:
         sys.exit("No thumbnail: run scripts/add-thumbnail.py first. Nothing sent.")

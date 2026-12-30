@@ -7,5 +7,8 @@
 	"version": "2.3.2.75",
 	"wall_loops": "3",
 	"brim_type": "no_brim",
-	"enable_support": "0"
+	"enable_support": "0",
+	"compatible_printers": [
+		"Ender-3 S1 PLA"
+	]
 }
